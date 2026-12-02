@@ -34,7 +34,8 @@ acquire a skill for writing git commit messages (quick mode)
 5. **Compose** — `SKILL.md`, `workflows.md`, `source-index.md`, and `README.md`; two
    independent sources per recommendation, disagreements shown, stale advice flagged.
 6. **Validate** — `create-a-skill` validator plus a privacy check.
-7. **Publish safely** — local install, then a branch and PR only after you say yes.
+7. **Publish safely** — local install, then a branch and PR that adds the skill to
+   `skills/learned/<name>/`, only after you say yes.
 
 ## What it insists on
 
@@ -94,9 +95,10 @@ ln -sfn /path/to/skills-i-use/skills/learn-from-youtube ~/.claude/skills/learn-f
 ## Pair with
 
 - **`create-a-skill`** — validator and reviewer subagents used in Step 6.
-- **`ai-engineer-talks`** — skills built the same way in bulk by the
-  [ingest-into-skills](https://github.com/hiteshbandhu/ingest-into-skills) pipeline; this
-  skill is the on-demand, single-topic version.
+- **`ai-engineer-talks`** — a bundle of talk-derived skills built in bulk; this skill is
+  the on-demand, single-topic version.
+
+Skills it composes are published to the [`learned`](../learned/) bundle, not the core list.
 
 ## License
 

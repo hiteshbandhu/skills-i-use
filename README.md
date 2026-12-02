@@ -29,11 +29,12 @@ npx skills find ship check
 
 The CLI discovers **53 skills** — 18 core skills under `skills/` plus **34** in the
 [`ai-engineer-talks`](skills/ai-engineer-talks/) bundle plus **1** in the
-[`streaming-ux`](skills/streaming-ux/) bundle (via
+[`streaming-ux`](skills/streaming-ux/) bundle plus **0** in the
+[`learned`](skills/learned/) bundle (via
 [`.claude-plugin/marketplace.json`](.claude-plugin/marketplace.json)):
 
 ```bash
-# List all skills (core + ai-engineer-talks + streaming-ux, grouped in output)
+# List all skills (core + ai-engineer-talks + streaming-ux + learned, grouped in output)
 npx skills add hiteshbandhu/skills-i-use --list
 
 # Install an AI engineer talks skill
@@ -104,7 +105,7 @@ output to `./skill-outputs/{skill-name}/` in your project (configurable via
 | [`reel-edit`](skills/reel-edit/) | Raw phone footage → finished 9:16 reel on a Mac: concept-first workflow, beat grids, HTML-rendered motion type, on-device Apple Vision / Core ML / MLX models (mattes, subject lift, depth, pose), synthesised SFX, -14 LUFS mix, plus craft rules and 20+ edit recipes (incl. Blender motion design). **Includes scripts.** |
 | [`ig-carousel`](skills/ig-carousel/) | Instagram carousels as one continuous panorama sliced into 4:5 slides: sticker cut-outs, bold type, tape and torn paper across seams, a hook first and one CTA last. Spec-driven renderer. **Includes scripts.** |
 | [`state-lifetime-decision`](skills/state-lifetime-decision/) | Decide where new state lives — scope × durability — with isolation, staleness, growth-bound, and cache checks, then name the tradeoff. |
-| [`learn-from-youtube`](skills/learn-from-youtube/) | Acquire a skill from expert YouTube talks — scope, rank credible videos, read captions with `yt-dlp` (never plays audio), timestamped learnings per video, then a cited skill with two sources per recommendation. Privacy check before a PR; asks before commit or push. **Includes scripts.** |
+| [`learn-from-youtube`](skills/learn-from-youtube/) | Acquire a skill from expert YouTube talks — scope, rank credible videos, read captions with `yt-dlp` (never plays audio), timestamped learnings per video, then a cited skill with two sources per recommendation, published to the [`learned`](skills/learned/) bundle. Privacy check before a PR; asks before commit or push. **Includes scripts.** |
 
 #### Product-method pipeline
 
@@ -144,6 +145,12 @@ From [ingest-into-skills](https://github.com/hiteshbandhu/ingest-into-skills); [
 streaming chat UI against the 15-point scroll engineering checklist: reader intent,
 viewport control, layout stability, and accessibility. Credit: principles by
 [@shadcn](https://x.com/shadcn/status/2070394918720221522).
+
+### Learned skills
+
+Skills composed on demand by [`learn-from-youtube`](skills/learn-from-youtube/) from expert
+talks, each citing its videos with timestamps. They live in their own bundle so they don't
+crowd the core list — index in [`skills/learned/README.md`](skills/learned/README.md).
 
 ---
 

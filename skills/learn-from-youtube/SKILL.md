@@ -59,7 +59,8 @@ deleted after Step 5.
 | Both | Docs for facts, this skill for practice; cite both |
 
 Check for an existing skill first: the installed skills folder and, in a skills-i-use
-clone, `skills/` and `skills/ai-engineer-talks/`. If one covers the topic, use or extend it.
+clone, `skills/`, `skills/learned/`, and `skills/ai-engineer-talks/`. If one covers the
+topic, use or extend it.
 
 Check `yt-dlp --version`. Without it, use the browser fallback in
 [sources.md](sources.md#browser-fallback), or stop and tell the user.
@@ -193,13 +194,16 @@ In full mode, run the reviewer subagents from `create-a-skill/reviewers.md` on t
    folder, for example `~/.claude/skills/<skill-name>/` or `~/.cursor/skills/<skill-name>/`.
    Ask before overwriting an existing folder.
 2. **Prepare the PR.** Ask for the skills-i-use clone path if unknown. Check that its tree
-   is clean, `git switch -c feat/<skill-name>`, copy the draft to `skills/<skill-name>/`, and
-   register it as in `create-a-skill` Step 7: the README tables and the skill counts. The
-   marketplace manifest syncs on merge to `main`; `node scripts/sync-marketplace.mjs --check`
-   previews it (an exit 1 that names only other skills is not caused by this one).
+   is clean, `git switch -c feat/<skill-name>`, and copy the draft to
+   `skills/learned/<skill-name>/` (the bundle for learned skills, not the core list). Add a
+   row to `skills/learned/README.md` (remove its empty-state line on the first skill) and
+   update the skill counts in the root `README.md`. The `learned` plugin entry in
+   `.claude-plugin/marketplace.json` syncs on merge to `main`;
+   `node scripts/sync-marketplace.mjs --check` previews it (an exit 1 that names only other
+   skills is not caused by this one).
 3. Run the privacy check again on the copy inside the repository.
 4. Show the file list, validator output, and privacy output. Ask **"Commit?"**. Commit only
-   on an explicit yes, in the repository's style: `feat(skills): add <skill-name> skill`.
+   on an explicit yes, in the repository's style: `feat(learned): add <skill-name> skill`.
 5. Ask **separately** before pushing or opening a PR. The repository is public.
 
 Update `{SKILL_OUTPUT_DIR}/learn-from-youtube/index.md` (newest first):
