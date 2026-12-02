@@ -44,6 +44,10 @@ project root.
 │   ├── index.md
 │   ├── pr-161-diff.patch
 │   └── review-2026-05-24-pr-161.md
+├── learn-from-youtube/
+│   ├── index.md
+│   └── <topic-slug>/          # scope.md, sources.tsv, failures.log, learnings/, brief.md, skill/<name>/
+│                              # transcripts live in $TMPDIR, never here; deleted after use
 ├── operate-openclaw-agents/
 ├── build-rag-search-stacks/
 ├── run-llm-evals/
@@ -96,6 +100,7 @@ Skills in this repo can read each other's output registries:
 - **cto-weekly-review** reads **architecture-review** `index.md` and links ADRs from the report week into its Decisions section.
 - **ship-check** pairs with **ui-ux** pre-ship mode — UI audit first, then ship gate before commit.
 - **create-a-skill** registers new skills in README and OUTPUT.md; run **ship-check** before committing skill PRs.
+- **learn-from-youtube** runs **create-a-skill** `validate-skill.sh` (and its reviewers in full mode) on every skill it composes, then registers it like create-a-skill Step 7.
 - **ingest-into-skills** → **ai-engineer-talks**: must pass create-a-skill `validate-skill.sh` before `sync-skills.sh` (ingest `docs/PUBLISH.md`).
 
 Both skills share the same `{SKILL_OUTPUT_DIR}` root — no scattered output folders.
