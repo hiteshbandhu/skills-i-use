@@ -81,6 +81,13 @@
       "skills": [
         "./scroll-engineering"
       ]
+    },
+    {
+      "name": "learned",
+      "source": "./skills/learned",
+      "description": "Skills composed on demand from expert talks by learn-from-youtube, cited to video timestamps",
+      "strict": false,
+      "skills": []
     }
   ]
 }
