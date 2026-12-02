@@ -3,8 +3,9 @@
 A skill-acquiring skill. When an agent hits a topic it has no best practices for, it
 watches expert talks the quiet way: it reads their captions, never plays audio, writes a
 timestamped learning file per video, and composes a new skill with every claim cited back
-to a video and a timestamp. Then it installs the skill locally and prepares a PR to this
-repository, asking before any commit or push.
+to a video and a timestamp. Then it installs the skill in your own skills folder. If you
+configure a skills repository of your own, it can also add the skill there, asking before
+any commit or push. It never opens pull requests against this repository or anyone else's.
 
 Use it for practice and judgement: how people run advisory locks in production, how to
 design WebAuthn conditional UI, how motion helps onboarding. For API facts, read the
@@ -34,8 +35,9 @@ acquire a skill for writing git commit messages (quick mode)
 5. **Compose** — `SKILL.md`, `workflows.md`, `source-index.md`, and `README.md`; two
    independent sources per recommendation, disagreements shown, stale advice flagged.
 6. **Validate** — `create-a-skill` validator plus a privacy check.
-7. **Publish safely** — local install, then a branch and PR that adds the skill to
-   `skills/learned/<name>/`, only after you say yes.
+7. **Install, and optionally publish** — it installs to your skills folder. Publishing to
+   a repository happens only if you set `repo=` in `~/.config/learn-from-youtube/config`
+   to a clone you own, and only after you say yes.
 
 ## What it insists on
 
@@ -98,7 +100,21 @@ ln -sfn /path/to/skills-i-use/skills/learn-from-youtube ~/.claude/skills/learn-f
 - **`ai-engineer-talks`** — a bundle of talk-derived skills built in bulk; this skill is
   the on-demand, single-topic version.
 
-Skills it composes are published to the [`learned`](../learned/) bundle, not the core list.
+## Publish to your own repository
+
+By default it only installs skills locally. To also keep them in a repository of yours,
+create `~/.config/learn-from-youtube/config`:
+
+```ini
+repo=/path/to/your/skills-repo
+dir=skills/learned
+```
+
+It checks that you own the clone, or have write access to it, before writing anything.
+It commits to that repository only on your yes, and pushes only on a second yes.
+
+In this repository, learned skills live in the [`learned`](../learned/) bundle, not the
+core list.
 
 ## License
 
