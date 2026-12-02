@@ -6,8 +6,9 @@ description: >
   topic into 2-4 questions, finds 3-8 credible videos (conference and maintainer
   talks), reads their captions with yt-dlp without ever playing audio, writes one
   timestamped learning file per video, and composes a cited, actionable skill in
-  skills-i-use format. Installs it locally and prepares a pull request, asking before
-  any commit or push. Use mid-task when unsure how practitioners do something, or on
+  skills-i-use format. Installs it in the user's own skills folder. Publishes to a
+  repository only when the user has configured one they own, and asks before any
+  commit or push. Use mid-task when unsure how practitioners do something, or on
   request: "learn best practices for X", "watch YouTube talks about X", "find talks
   on X", "acquire a skill for X", "turn these videos into a skill", "what do
   practitioners say about X", "I don't know the best way to X". Not for API facts
@@ -58,8 +59,8 @@ deleted after Step 5.
 | How practitioners do it: trade-offs, failure stories, judgement | This skill |
 | Both | Docs for facts, this skill for practice; cite both |
 
-Check for an existing skill first: the installed skills folder and, in a skills-i-use
-clone, `skills/`, `skills/learned/`, and `skills/ai-engineer-talks/`. If one covers the
+Check for an existing skill first: the user's installed skills folder and, when the user
+has configured a skills repository (Step 7), that repository's skills. If one covers the
 topic, use or extend it.
 
 Check `yt-dlp --version`. Without it, use the browser fallback in
@@ -176,7 +177,7 @@ and never inside a repository.
 
 ```bash
 bash <skill-dir>/scripts/privacy-check.sh "<out>/<topic-slug>/skill/<skill-name>"
-# when a skills-i-use clone or the create-a-skill skill is available:
+# when the create-a-skill skill is available:
 bash <create-a-skill-dir>/scripts/validate-skill.sh "<out>/<topic-slug>/skill/<skill-name>"
 ```
 
@@ -190,21 +191,34 @@ In full mode, run the reviewer subagents from `create-a-skill/reviewers.md` on t
 
 ## Step 7 — Install and publish
 
-1. **Install locally** so it works at once: copy the draft to the agent's user skills
-   folder, for example `~/.claude/skills/<skill-name>/` or `~/.cursor/skills/<skill-name>/`.
-   Ask before overwriting an existing folder.
-2. **Prepare the PR.** Ask for the skills-i-use clone path if unknown. Check that its tree
-   is clean, `git switch -c feat/<skill-name>`, and copy the draft to
-   `skills/learned/<skill-name>/` (the bundle for learned skills, not the core list). Add a
-   row to `skills/learned/README.md` (remove its empty-state line on the first skill) and
-   update the skill counts in the root `README.md`. The `learned` plugin entry in
-   `.claude-plugin/marketplace.json` syncs on merge to `main`;
-   `node scripts/sync-marketplace.mjs --check` previews it (an exit 1 that names only other
-   skills is not caused by this one).
-3. Run the privacy check again on the copy inside the repository.
-4. Show the file list, validator output, and privacy output. Ask **"Commit?"**. Commit only
-   on an explicit yes, in the repository's style: `feat(learned): add <skill-name> skill`.
-5. Ask **separately** before pushing or opening a PR. The repository is public.
+1. **Install locally.** This is the default, and for most users the only step. Copy the
+   draft to the user's own skills folder, for example `~/.claude/skills/<skill-name>/` or
+   `~/.cursor/skills/<skill-name>/`. Ask before overwriting an existing folder.
+2. **Publish only to the user's own repository, and only if they configured one.** Read
+   `~/.config/learn-from-youtube/config`. Without a `repo=` line, stop after step 1 and tell
+   the user they can add one. Never publish to the repository this skill came from, and
+   never open a pull request against someone else's repository.
+
+   ```ini
+   # ~/.config/learn-from-youtube/config
+   repo=/path/to/your/skills-repo   # a local clone you own
+   dir=skills/learned               # where learned skills go inside it (this is the default)
+   ```
+
+3. **Check ownership before touching the repository.** Run
+   `gh repo view --json owner,viewerPermission` in the clone. Continue only when
+   `viewerPermission` is `ADMIN` or `WRITE`, and the owner is the signed-in user
+   (`gh api user --jq .login`) or an organization the user names. A fork of someone else's
+   skills repository counts as the user's own: commit to the fork, and never open a pull
+   request upstream unless the user explicitly asks for one.
+4. **Copy the skill in.** Check that the tree is clean, run `git switch -c feat/<skill-name>`,
+   and copy the draft to `<dir>/<skill-name>/`. If the repository keeps a table of skills
+   (a README in `<dir>`), add a row.
+5. **Run the privacy check again** on the copy inside the repository, then show the file
+   list, the validator output, and the privacy output.
+6. **Ask "Commit?"** Commit only on an explicit yes, in the repository's own style.
+7. **Ask separately** before pushing or opening a pull request. Treat the repository as
+   public unless the user says otherwise.
 
 Update `{SKILL_OUTPUT_DIR}/learn-from-youtube/index.md` (newest first):
 `| Date | Topic | Mode | Skill | Videos ok/failed | Published? |`

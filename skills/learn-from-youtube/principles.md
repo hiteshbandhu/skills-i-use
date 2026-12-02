@@ -83,8 +83,8 @@ Citation format, used everywhere: `[src-001 @ 7:51](https://youtu.be/<id>?t=471)
 
 ## Privacy
 
-The skills-i-use repository is **public**. A composed skill must contain nothing that
-identifies the user's private work.
+Treat any repository a learned skill is published to as **public**. A composed skill must
+contain nothing that identifies the user's private work.
 
 **Block (privacy-check FAIL):**
 - home-folder paths (`/Users/<name>/`, `/home/<name>/`, `C:\Users\<name>\`);

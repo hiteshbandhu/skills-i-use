@@ -105,7 +105,7 @@ output to `./skill-outputs/{skill-name}/` in your project (configurable via
 | [`reel-edit`](skills/reel-edit/) | Raw phone footage → finished 9:16 reel on a Mac: concept-first workflow, beat grids, HTML-rendered motion type, on-device Apple Vision / Core ML / MLX models (mattes, subject lift, depth, pose), synthesised SFX, -14 LUFS mix, plus craft rules and 20+ edit recipes (incl. Blender motion design). **Includes scripts.** |
 | [`ig-carousel`](skills/ig-carousel/) | Instagram carousels as one continuous panorama sliced into 4:5 slides: sticker cut-outs, bold type, tape and torn paper across seams, a hook first and one CTA last. Spec-driven renderer. **Includes scripts.** |
 | [`state-lifetime-decision`](skills/state-lifetime-decision/) | Decide where new state lives — scope × durability — with isolation, staleness, growth-bound, and cache checks, then name the tradeoff. |
-| [`learn-from-youtube`](skills/learn-from-youtube/) | Acquire a skill from expert YouTube talks — scope, rank credible videos, read captions with `yt-dlp` (never plays audio), timestamped learnings per video, then a cited skill with two sources per recommendation, published to the [`learned`](skills/learned/) bundle. Privacy check before a PR; asks before commit or push. **Includes scripts.** |
+| [`learn-from-youtube`](skills/learn-from-youtube/) | Acquire a skill from expert YouTube talks — scope, rank credible videos, read captions with `yt-dlp` (never plays audio), timestamped learnings per video, then a cited skill with two sources per recommendation, installed in your own skills folder. Publishes only to a repository you own and configure, after a privacy check, and asks before commit or push. **Includes scripts.** |
 
 #### Product-method pipeline
 
