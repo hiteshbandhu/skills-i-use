@@ -27,7 +27,7 @@ npx skills add hiteshbandhu/skills-i-use --skill ship-check -a cursor
 npx skills find ship check
 ```
 
-The CLI discovers **53 skills** — 18 core skills under `skills/` plus **34** in the
+The CLI discovers **54 skills** — 19 core skills under `skills/` plus **34** in the
 [`ai-engineer-talks`](skills/ai-engineer-talks/) bundle plus **1** in the
 [`streaming-ux`](skills/streaming-ux/) bundle plus **0** in the
 [`learned`](skills/learned/) bundle (via
@@ -64,6 +64,7 @@ npx skills add hiteshbandhu/skills-i-use --skill scroll-engineering
 | `verify-like-a-user` | `npx skills add hiteshbandhu/skills-i-use --skill verify-like-a-user` |
 | `reel-edit` | `npx skills add hiteshbandhu/skills-i-use --skill reel-edit` |
 | `ig-carousel` | `npx skills add hiteshbandhu/skills-i-use --skill ig-carousel` |
+| `remix-design-system` | `npx skills add hiteshbandhu/skills-i-use --skill remix-design-system` |
 
 Full index of the **ai-engineer-talks** bundle: [`skills/ai-engineer-talks/README.md`](skills/ai-engineer-talks/README.md).
 
@@ -95,6 +96,7 @@ output to `./skill-outputs/{skill-name}/` in your project (configurable via
 | [`raise-pr`](skills/raise-pr/) | Change → merged PR — follows the repo's own commit/branch convention, drafts the PR body from the diff, watches CI, squash-merges when green. Direct-to-main / artifact / red-merge are hard gates. General/portable; optionally pairs with ship-check. |
 | [`ui-ux`](skills/ui-ux/) | Product-aware UI/UX review and polish — Playwright verification, principles, checklist audits. |
 | [`verify-like-a-user`](skills/verify-like-a-user/) | Build-and-verify loop for UI — measure the rendered page instead of the source, break it at four widths and on the click-through path, fix the root cause, re-measure. Ships a symptom → cause → fix catalogue of UI bugs that pass code review. |
+| [`remix-design-system`](skills/remix-design-system/) | Lift the design system off sites you admire — measured tokens via `getComputedStyle`, curated DESIGN.md files first — then remix it into an original, better `DESIGN.md` (one scale, AA contrast, all states, dark mode) and apply it. Craft, never identity. **Includes scripts.** |
 | [`pdf-report`](skills/pdf-report/) | Client-ready PDFs from HTML + headless Chrome — the print-CSS traps that silently clip content, inline SVG diagrams, hitting an exact page count, and the evidence discipline a client document needs. **Includes a template.** |
 | [`research-report`](skills/research-report/) | Deep research on a new tech paradigm — architecture, philosophy, providers with real prices, and where it fits in your codebase — as a visual, shareable PDF. Parallel researchers, no duplication, renders via `pdf-report`. |
 | [`ste100`](skills/ste100/) | Write explanations, documents and diagrams in ASD-STE100 Simplified Technical English (the aerospace controlled language) — intent → document type → trajectory, engineering diagram standards, Hairline and Blueprint styles. **Includes scripts.** |
@@ -117,7 +119,7 @@ forks). Each hands off to the next; use them standalone or end-to-end.
 
 ### Skills with scripts
 
-Seven skills ship scripts under `scripts/`. **Always read a script before running it** — review paths, env vars, and side effects. Do not run blindly.
+Eight skills ship scripts under `scripts/`. **Always read a script before running it** — review paths, env vars, and side effects. Do not run blindly.
 
 | Skill | Scripts | What they touch |
 |-------|---------|-----------------|
@@ -128,6 +130,7 @@ Seven skills ship scripts under `scripts/`. **Always read a script before runnin
 | [`ig-carousel`](skills/ig-carousel/) | `carousel.py` | Reads your spec and images; writes slide JPEGs to the out dir you pass |
 | [`ste100`](skills/ste100/) | `build_dictionary.py`, `ste_check.py` | Downloads the STE spec PDF to the temp folder and writes `dictionary/` in the skill; the checker only reads text |
 | [`learn-from-youtube`](skills/learn-from-youtube/) | `fetch-transcripts.sh`, `privacy-check.sh` | Calls YouTube via `yt-dlp` for captions and metadata only (no media); writes to the output folder you pass. The privacy check only reads |
+| [`remix-design-system`](skills/remix-design-system/) | `extract-tokens.js` | Runs inside a web page you open; reads the DOM and computed styles only, no network requests, writes nothing |
 
 Each scripted skill documents its scripts in its README. When an agent proposes running one, double-check the command first.
 
