@@ -26,6 +26,8 @@ project root.
 │   ├── index.md
 │   ├── verify-2026-09-08-settings.md
 │   └── screenshots/
+├── remix-design-system/
+│   └── <project>/             # research/<site>/ (page.html, tokens-*.json, shots/), NOTES.md
 ├── pdf-report/
 │   ├── index.md
 │   ├── acme-audit-2026-05-24.html
